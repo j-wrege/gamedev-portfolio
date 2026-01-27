@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Justin — Game Dev Portfolio</title>
+  <meta name="description" content="Game development portfolio showcasing narrative-driven games, long-term worlds, and gameplay systems." />
+
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --card:#111827;
+      --text:#e5e7eb;
+      --muted:#94a3b8;
+      --accent:#60a5fa;
+      --border:rgba(148,163,184,.2);
+      --radius:16px;
+      --max:1080px;
+      --shadow:0 14px 34px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(96,165,250,.18), transparent 60%),
+        radial-gradient(700px 500px at 85% 15%, rgba(167,139,250,.12), transparent 60%),
+        radial-gradient(700px 700px at 50% 90%, rgba(34,197,94,.08), transparent 60%),
+        var(--bg);
+      line-height:1.6;
+    }
+
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max);margin:0 auto;padding:28px 16px 80px}
+
+    /* HEADER */
+    header{
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      background:rgba(17,24,39,.72);
+      box-shadow:var(--shadow);
+      padding:18px;
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+      justify-content:space-between;
+    }
+
+    .hero h1{margin:0 0 6px;font-size:34px}
+    .hero p{margin:0;color:var(--muted);max-width:720px}
+
+    .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .pill{
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(148,163,184,.06);
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .btn{
+      padding:9px 14px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.04);
+      font-size:14px;
+      font-weight:600;
+      transition:.15s;
+    }
+    .btn.primary{background:rgba(96,165,250,.16);border-color:rgba(96,165,250,.45)}
+    .btn:hover{background:rgba(96,165,250,.12)}
+
+    /* SECTIONS */
+    main{margin-top:24px;display:flex;flex-direction:column;gap:28px}
+    .sec-head{display:flex;justify-content:space-between;align-items:baseline}
+    .sec-head h2{margin:0;font-size:18px}
+    .sec-head span{color:var(--muted);font-size:14px}
+
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+
+    /* CARDS */
+    .card{
+      grid-column:span 6;
+      background:rgba(17,24,39,.72);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-height:260px;
+    }
+    .card.featured{grid-column:span 12;min-height:340px}
+
+    /* MEDIA SPLITS */
+    .media{
+      height:190px;
+      border-bottom:1px solid var(--border);
+    }
+
+    .media.small{height:150px}
+
+    .split-3,.split-2{
+      display:grid;
+    }
+    .split-3{grid-template-columns:repeat(3,1fr)}
+    .split-2{grid-template-columns:repeat(2,1fr)}
+
+    .panel{
+      position:relative;
+      background-size:cover;
+      background-position:center;
+    }
+    .panel::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to bottom,rgba(0,0,0,.15),rgba(0,0,0,.45));
+    }
+
+    .badge{
+      position:absolute;
+      bottom:10px;
+      left:10px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      background:rgba(34,197,94,.14);
+      border:1px solid rgba(34,197,94,.32);
+      color:#c7f9d1;
+      z-index:1;
+    }
+    .badge.alt{background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.32);color:#dbeafe}
+    .badge.legacy{background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.28);color:#e5e7eb}
+
+    .body{padding:14px;display:flex;flex-direction:column;gap:10px}
+    .body h3{margin:0;font-size:18px}
+    .muted{color:var(--muted)}
+
+    .stack{display:flex;flex-wrap:wrap;gap:8px}
+    .tag{
+      padding:5px 9px;
+      border-radius:999px;
+      font-size:12px;
+      border:1px solid var(--border);
+      background:rgba(148,163,184,.06);
+      color:var(--muted);
+    }
+
+    ul.clean{margin:0;padding-left:18px;color:var(--muted)}
+    ul.clean li{margin:6px 0}
+
+    .links{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+
+    footer{text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
+
+    @media(max-width:900px){
+      .card{grid-column:span 12}
+    }
+
+    /* Visible dividers between split image panels */
+  .media.split-3 .panel:not(:last-child),
+  .media.split-2 .panel:not(:last-child) {
+    border-right: 1px solid rgba(148,163,184,0.25);
+  }
+
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+  <div class="hero">
+    <h1>Justin</h1>
+    <p>
+      Game developer focused on narrative-driven 2D games, long-term worlds, and clean gameplay systems.
+      This is a living showcase of finished and in-progress projects.
+    </p>
+    <div class="pills">
+      <span class="pill">Godot • GDScript</span>
+      <span class="pill">Narrative Systems</span>
+      <span class="pill">Gameplay Programming</span>
+      <span class="pill">Long-Term Projects</span>
+    </div>
+  </div>
+
+  <nav>
+    <a class="btn primary" href="#featured">Featured</a>
+    <a class="btn" href="#games">Games</a>
+    <a class="btn" href="#future">Future</a>
+    <a class="btn" href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- FEATURED -->
+<section id="featured">
+  <div class="sec-head">
+    <h2>Featured</h2>
+    <span>flagship projects</span>
+  </div>
+
+  <div class="grid">
+
+    <!-- Day You Don't Return -->
+    <article class="card featured">
+      <div class="media split-3">
+        <div class="panel" style="background-image:url('assets/images/TDYDR-World.png');">
+        </div>
+        <div class="panel" style="background-image:url('assets/images/TDYDR-Dialogue.png');">
+        </div>
+        <div class="panel" style="background-image:url('assets/images/TDYDR-Atmosphere.png');">
+        </div>
+      </div>
+      <div class="body">
+        <h3>The Day You Don’t Return</h3>
+        <p class="muted">Narrative-driven top-down 2D game built in Godot.</p>
+
+        <div class="stack">
+          <span class="tag">Godot</span>
+          <span class="tag">Dialogue</span>
+          <span class="tag">Day Cycle</span>
+          <span class="tag">Scene Flow</span>
+        </div>
+
+        <ul class="clean">
+          <li>Day-based progression loop with clean scene transitions.</li>
+          <li>Dialogue and interaction systems with input locking.</li>
+          <li>Atmosphere-first pacing and world state changes.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Elemental Realms -->
+    <article class="card featured">
+      <div class="media split-3">
+        <div class="panel" style="background-image:url('assets/images/ER-Storybook.png');">
+        </div>
+        <div class="panel" style="background-image:url('assets/images/ER-Platformer.png');">
+        </div>
+        <div class="panel" style="background-image:url('assets/images/ER-World.png');">
+        </div>
+      </div>
+      <div class="body">
+        <h3>Elemental Realms (Universe)</h3>
+        <p class="muted">A long-running world built across narrative and gameplay.</p>
+
+        <div class="stack">
+          <span class="tag">Worldbuilding</span>
+          <span class="tag">Platformer</span>
+          <span class="tag">Storybook</span>
+          <span class="tag">Long-Term</span>
+        </div>
+
+        <ul class="clean">
+          <li>150+ page storybook expanding lore and characters.</li>
+          <li>Platformer project set in the same universe.</li>
+          <li>Demonstrates scope management and persistence.</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- OTHER GAMES -->
+<section id="games">
+  <div class="sec-head">
+    <h2>Other Games & Experiments</h2>
+    <span>supporting and legacy work</span>
+  </div>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="media small split-2">
+        <div class="panel" style="background-image:url('assets/images/TLO-Gameplay.png');">
+        </div>
+        <div class="panel" style="background-image:url('assets/images/TLO-Menu.png');">
+        </div>
+      </div>
+      <div class="body">
+        <h3>The Last Orbit</h3>
+        <p class="muted">Narrative-driven project focused on discovery and pacing.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="media small split-2">
+        <div class="panel" style="background-image:url('assets/images/I-Gameplay.png');">
+        </div>
+        <div class="panel" style="background-image:url('assets/images/I-Menu.png');">
+        </div>
+      </div>
+      <div class="body">
+        <h3>Inertia</h3>
+        <p class="muted">Prototype exploring momentum-based movement.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="media small split-2">
+        <div class="panel" style="background-image:url('assets/images/MC-Map.png');">
+        </div>
+        <div class="panel" style="background-image:url('assets/images/MC-Menu.png');">
+        </div>
+      </div>
+      <div class="body">
+        <h3>DesolatePvP / Nexus Galaxy</h3>
+        <p class="muted">Live multiplayer ecosystem with progression and economy systems.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section id="future">
+  <div class="sec-head">
+    <h2>Future Projects</h2>
+    <span>coming soon</span>
+  </div>
+
+  <div class="grid">
+    <article class="card"><div class="body"><h3>Untitled Project</h3><p class="muted">Placeholder for future work.</p></div></article>
+    <article class="card"><div class="body"><h3>Untitled Project</h3><p class="muted">Placeholder for future work.</p></div></article>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sec-head">
+    <h2>About</h2>
+    <span>short and focused</span>
+  </div>
+
+  <div class="body">
+    <p class="muted">
+      I enjoy building cohesive worlds, narrative systems, and gameplay mechanics that scale cleanly.
+      My focus is on finishing projects, refining feel, and documenting systems through visuals.
+    </p>
+  </div>
+</section>
+
+<footer>© 2026 Justin — Game Dev Portfolio</footer>
+
+</main>
+</div>
+</body>
+</html>
