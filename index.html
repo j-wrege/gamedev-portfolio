@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -22,12 +23,12 @@
     *{box-sizing:border-box}
     body{
       margin:0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
       color:var(--text);
       background:
-        radial-gradient(900px 500px at 15% 10%, rgba(96,165,250,.18), transparent 60%),
-        radial-gradient(700px 500px at 85% 15%, rgba(167,139,250,.12), transparent 60%),
-        radial-gradient(700px 700px at 50% 90%, rgba(34,197,94,.08), transparent 60%),
+        radial-gradient(900px 500px at 15% 10%,rgba(96,165,250,.18),transparent 60%),
+        radial-gradient(700px 500px at 85% 15%,rgba(167,139,250,.12),transparent 60%),
+        radial-gradient(700px 700px at 50% 90%,rgba(34,197,94,.08),transparent 60%),
         var(--bg);
       line-height:1.6;
     }
@@ -94,6 +95,7 @@
       flex-direction:column;
       min-height:260px;
     }
+
     .card.featured{grid-column:span 12;min-height:340px}
 
     /* MEDIA SPLITS */
@@ -107,6 +109,7 @@
     .split-3,.split-2{
       display:grid;
     }
+
     .split-3{grid-template-columns:repeat(3,1fr)}
     .split-2{grid-template-columns:repeat(2,1fr)}
 
@@ -115,11 +118,28 @@
       background-size:cover;
       background-position:center;
     }
+
     .panel::after{
       content:"";
       position:absolute;
       inset:0;
       background:linear-gradient(to bottom,rgba(0,0,0,.15),rgba(0,0,0,.45));
+    }
+
+    /* IMAGE PLACEHOLDERS */
+    .panel.placeholder{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,#172334,#0b1422);
+      color:var(--muted);
+      font-size:13px;
+      text-align:center;
+    }
+
+    .panel.placeholder span{
+      position:relative;
+      z-index:1;
     }
 
     .badge{
@@ -134,6 +154,7 @@
       color:#c7f9d1;
       z-index:1;
     }
+
     .badge.alt{background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.32);color:#dbeafe}
     .badge.legacy{background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.28);color:#e5e7eb}
 
@@ -163,10 +184,10 @@
     }
 
     /* Visible dividers between split image panels */
-  .media.split-3 .panel:not(:last-child),
-  .media.split-2 .panel:not(:last-child) {
-    border-right: 1px solid rgba(148,163,184,0.25);
-  }
+    .media.split-3 .panel:not(:last-child),
+    .media.split-2 .panel:not(:last-child){
+      border-right:1px solid rgba(148,163,184,.25);
+    }
 
   </style>
 </head>
@@ -206,6 +227,41 @@
   </div>
 
   <div class="grid">
+
+    <!-- The Tide Returns -->
+    <article class="card featured">
+      <div class="media split-3">
+        <div class="panel placeholder">
+          <span>World Screenshot</span>
+        </div>
+        <div class="panel placeholder">
+          <span>Gameplay Screenshot</span>
+        </div>
+        <div class="panel placeholder">
+          <span>Dungeon Screenshot</span>
+        </div>
+      </div>
+
+      <div class="body">
+        <h3>The Tide Returns</h3>
+        <p class="muted">
+          A top-down 2D adventure game built in Godot, featuring atmospheric environments, exploration, and interconnected areas.
+        </p>
+
+        <div class="stack">
+          <span class="tag">Godot</span>
+          <span class="tag">GDScript</span>
+          <span class="tag">2D Exploration</span>
+          <span class="tag">Level Design</span>
+        </div>
+
+        <ul class="clean">
+          <li>Top-down exploration across distinct environments and underground areas.</li>
+          <li>Custom level layouts with environmental lighting and atmospheric visuals.</li>
+          <li>Player movement, collision, and scene-based gameplay systems.</li>
+        </ul>
+      </div>
+    </article>
 
     <!-- Day You Don't Return -->
     <article class="card featured">
@@ -327,11 +383,23 @@
   </div>
 
   <div class="grid">
-    <article class="card"><div class="body"><h3>Untitled Project</h3><p class="muted">Placeholder for future work.</p></div></article>
-    <article class="card"><div class="body"><h3>Untitled Project</h3><p class="muted">Placeholder for future work.</p></div></article>
+    <article class="card">
+      <div class="body">
+        <h3>Untitled Project</h3>
+        <p class="muted">Placeholder for future work.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="body">
+        <h3>Untitled Project</h3>
+        <p class="muted">Placeholder for future work.</p>
+      </div>
+    </article>
   </div>
 </section>
 
+<!-- ABOUT -->
 <section id="about">
   <div class="sec-head">
     <h2>About</h2>
@@ -352,4 +420,3 @@
 </div>
 </body>
 </html>
-
