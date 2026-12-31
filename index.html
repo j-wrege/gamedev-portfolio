@@ -1,419 +1,320 @@
-
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>JDubs — Game Dev Portfolio</title>
-  <meta name="description" content="Game development portfolio showcasing narrative-driven games, long-term worlds, and gameplay systems." />
-
-  <style>
-    :root{
-      --bg:#0b0f17;
-      --card:#111827;
-      --text:#e5e7eb;
-      --muted:#94a3b8;
-      --accent:#60a5fa;
-      --border:rgba(148,163,184,.2);
-      --radius:16px;
-      --max:1080px;
-      --shadow:0 14px 34px rgba(0,0,0,.35);
-    }
-
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-      color:var(--text);
-      background:
-        radial-gradient(900px 500px at 15% 10%,rgba(96,165,250,.18),transparent 60%),
-        radial-gradient(700px 500px at 85% 15%,rgba(167,139,250,.12),transparent 60%),
-        radial-gradient(700px 700px at 50% 90%,rgba(34,197,94,.08),transparent 60%),
-        var(--bg);
-      line-height:1.6;
-    }
-
-    a{color:inherit;text-decoration:none}
-    .wrap{max-width:var(--max);margin:0 auto;padding:28px 16px 80px}
-
-    /* HEADER */
-    header{
-      border:1px solid var(--border);
-      border-radius:var(--radius);
-      background:rgba(17,24,39,.72);
-      box-shadow:var(--shadow);
-      padding:18px;
-      display:flex;
-      gap:16px;
-      flex-wrap:wrap;
-      justify-content:space-between;
-    }
-
-    .hero h1{margin:0 0 6px;font-size:34px}
-    .hero p{margin:0;color:var(--muted);max-width:720px}
-
-    .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-    .pill{
-      padding:6px 10px;
-      border-radius:999px;
-      border:1px solid var(--border);
-      background:rgba(148,163,184,.06);
-      font-size:13px;
-      color:var(--muted);
-    }
-
-    nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-    .btn{
-      padding:9px 14px;
-      border-radius:999px;
-      border:1px solid var(--border);
-      background:rgba(255,255,255,.04);
-      font-size:14px;
-      font-weight:600;
-      transition:.15s;
-    }
-    .btn.primary{background:rgba(96,165,250,.16);border-color:rgba(96,165,250,.45)}
-    .btn:hover{background:rgba(96,165,250,.12)}
-
-    /* SECTIONS */
-    main{margin-top:24px;display:flex;flex-direction:column;gap:28px}
-    .sec-head{display:flex;justify-content:space-between;align-items:baseline}
-    .sec-head h2{margin:0;font-size:18px}
-    .sec-head span{color:var(--muted);font-size:14px}
-
-    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-
-    /* CARDS */
-    .card{
-      grid-column:span 6;
-      background:rgba(17,24,39,.72);
-      border:1px solid var(--border);
-      border-radius:var(--radius);
-      box-shadow:var(--shadow);
-      overflow:hidden;
-      display:flex;
-      flex-direction:column;
-      min-height:260px;
-    }
-
-    .card.featured{grid-column:span 12;min-height:340px}
-
-    /* MEDIA SPLITS */
-    .media{
-      height:190px;
-      border-bottom:1px solid var(--border);
-    }
-
-    .media.small{height:150px}
-
-    .split-3,.split-2{
-      display:grid;
-    }
-
-    .split-3{grid-template-columns:repeat(3,1fr)}
-    .split-2{grid-template-columns:repeat(2,1fr)}
-
-    .panel{
-      position:relative;
-      background-size:cover;
-      background-position:center;
-    }
-
-    .panel::after{
-      content:"";
-      position:absolute;
-      inset:0;
-      background:linear-gradient(to bottom,rgba(0,0,0,.15),rgba(0,0,0,.45));
-    }
-
-    /* IMAGE PLACEHOLDERS */
-    .panel.placeholder{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      background:linear-gradient(135deg,#172334,#0b1422);
-      color:var(--muted);
-      font-size:13px;
-      text-align:center;
-    }
-
-    .panel.placeholder span{
-      position:relative;
-      z-index:1;
-    }
-
-    .badge{
-      position:absolute;
-      bottom:10px;
-      left:10px;
-      padding:6px 10px;
-      border-radius:999px;
-      font-size:12px;
-      background:rgba(34,197,94,.14);
-      border:1px solid rgba(34,197,94,.32);
-      color:#c7f9d1;
-      z-index:1;
-    }
-
-    .badge.alt{background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.32);color:#dbeafe}
-    .badge.legacy{background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.28);color:#e5e7eb}
-
-    .body{padding:14px;display:flex;flex-direction:column;gap:10px}
-    .body h3{margin:0;font-size:18px}
-    .muted{color:var(--muted)}
-
-    .stack{display:flex;flex-wrap:wrap;gap:8px}
-    .tag{
-      padding:5px 9px;
-      border-radius:999px;
-      font-size:12px;
-      border:1px solid var(--border);
-      background:rgba(148,163,184,.06);
-      color:var(--muted);
-    }
-
-    ul.clean{margin:0;padding-left:18px;color:var(--muted)}
-    ul.clean li{margin:6px 0}
-
-    .links{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
-
-    footer{text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
-
-    @media(max-width:900px){
-      .card{grid-column:span 12}
-    }
-
-    /* Visible dividers between split image panels */
-    .media.split-3 .panel:not(:last-child),
-    .media.split-2 .panel:not(:last-child){
-      border-right:1px solid rgba(148,163,184,.25);
-    }
-
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>JDubs — Game Dev</title>
+<meta name="description" content="Game development portfolio: narrative-driven games, long-term worlds, and gameplay systems built in Godot." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: a single descending column, with a fixed depth rail on the left. */
+:root{
+  --abyss:#05080e; --deep:#0a111c; --shelf:#101a29; --line:rgba(125,160,195,.16);
+  --ink:#e9f1f8; --muted:#8ba0b8; --tide:#5fd3e8; --ember:#f2b35c;
+  --d:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --b:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --m:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;max-width:100%;overflow-x:clip}
+body{background:var(--abyss);color:var(--ink);font:400 17px/1.65 var(--b);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1.02;letter-spacing:-.025em;text-wrap:balance;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--tide);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.3,1) backwards}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-
 <body>
-<div class="wrap">
 
-<header>
-  <div class="hero">
-    <h1>JDubs — Game Dev Portfolio</h1>
-    <p>
-      Game development portfolio showcasing narrative-driven games, long-term worlds, and gameplay systems.
+<!-- ───────────────────────────── depth rail ───────────────────────────── -->
+<style>
+.rail{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:40;display:grid;gap:18px}
+.rail a{display:flex;align-items:center;gap:8px;
+  font:500 10px/1 var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  opacity:.5;transition:opacity .3s,color .3s}
+.rail a::before{content:"";height:1px;flex:none;background:currentColor;width:10px;transition:width .35s}
+.rail i{font-style:normal;flex:none;font-variant-numeric:tabular-nums}
+.rail a:hover,.rail a.on{opacity:1;color:var(--tide)}
+.rail a.on::before{width:24px}
+/* the words only fit once the viewport clears the 1120px column */
+@media(max-width:1439px){.rail span{display:none}}
+@media(min-width:1440px){.rail{left:26px}.rail a{gap:10px}
+  .rail a::before{width:14px}.rail a.on::before{width:34px}}
+@media(max-width:1180px){.rail{display:none}}
+</style>
+<nav class="rail" aria-label="Sections">
+  <a href="#top" class="on"><i>00</i><span>Surface</span></a>
+  <a href="#featured"><i>01</i><span>Featured</span></a>
+  <a href="#games"><i>02</i><span>Archive</span></a>
+  <a href="#about"><i>03</i><span>About</span></a>
+</nav>
+
+<!-- ───────────────────────────── hero ───────────────────────────── -->
+<style>
+.hero{position:relative;padding:92px 0 76px;isolation:isolate}
+#caustics{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.75}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(120% 90% at 50% -10%,rgba(95,211,232,.14),transparent 62%)}
+.eyebrow{font:500 11px/1 var(--m);letter-spacing:.3em;text-transform:uppercase;color:var(--tide);margin-bottom:22px}
+.hero h1{font-size:clamp(50px,10.5vw,124px);letter-spacing:-.045em}
+.hero h1 em{font-style:normal;color:var(--tide)}
+.lede{max-width:50ch;color:var(--muted);font-size:clamp(17px,2vw,20px);margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{padding:13px 22px;border-radius:999px;border:1px solid var(--line);font:600 15px var(--b);
+  background:rgba(125,160,195,.05);transition:.2s;display:inline-flex;align-items:center;gap:9px}
+.btn:hover{border-color:var(--tide);background:rgba(95,211,232,.1);transform:translateY(-2px)}
+.btn.key{background:var(--tide);color:#04131a;border-color:var(--tide);font-weight:700}
+.btn.key:hover{background:#8ee6f5;box-shadow:0 10px 34px rgba(95,211,232,.3)}
+.facts{display:flex;flex-wrap:wrap;gap:34px;margin-top:54px;padding-top:26px;border-top:1px solid var(--line)}
+.fact dt{font:500 10px/1 var(--m);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.fact dd{margin:0;font:700 26px/1 var(--d);font-variant-numeric:tabular-nums}
+</style>
+<header class="hero" id="top">
+  <canvas id="caustics" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow rise" style="animation-delay:.05s">JDubs · Game Developer</p>
+    <h1 class="rise" style="animation-delay:.12s">Worlds that<br>pull you <em>under</em>.</h1>
+    <p class="lede rise" style="animation-delay:.22s">
+      I build <b>narrative-driven games in Godot</b> — atmospheric worlds, systems that hold together,
+      and projects I actually finish. Most of them are about going somewhere you can't come back from.
     </p>
-    <div class="pills">
-      <span class="pill">Godot • GDScript</span>
-      <span class="pill">Narrative Systems</span>
-      <span class="pill">Gameplay Programming</span>
-      <span class="pill">Long-Term Projects</span>
+    <div class="cta rise" style="animation-delay:.3s">
+      <a class="btn key" href="https://jdubs325.itch.io/" target="_blank" rel="noopener">Play The Tide Returns →</a>
+      <a class="btn" href="#featured">See the work</a>
     </div>
+    <dl class="facts rise" style="animation-delay:.4s">
+      <div class="fact"><dt>Engine</dt><dd>Godot 4</dd></div>
+      <div class="fact"><dt>Shipped</dt><dd>6 projects</dd></div>
+      <div class="fact"><dt>Longest world</dt><dd>150+ pages</dd></div>
+      <div class="fact"><dt>Focus</dt><dd>Narrative systems</dd></div>
+    </dl>
   </div>
-
-  <nav>
-    <a class="btn primary" href="#featured">Featured</a>
-    <a class="btn" href="#games">Games</a>
-    <a class="btn" href="#future">Future</a>
-    <a class="btn" href="#about">About</a>
-  </nav>
 </header>
 
-<main>
+<!-- ───────────────────────────── featured ───────────────────────────── -->
+<style>
+.sec{padding:72px 0 10px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:38px}
+.sec-head h2{font-size:clamp(26px,3.6vw,38px)}
+.sec-head .n{font:500 11px/1 var(--m);letter-spacing:.2em;color:var(--tide)}
+.sec-head .rule{flex:1;height:1px;background:var(--line)}
+.sec-head .note{font:500 11px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
-<!-- FEATURED -->
-<section id="featured">
-  <div class="sec-head">
-    <h2>Featured</h2>
-    <span>flagship projects</span>
-  </div>
+.proj{display:grid;grid-template-columns:1.25fr .95fr;gap:0;border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;background:linear-gradient(170deg,var(--shelf),var(--deep));
+  margin-bottom:26px;transition:border-color .35s,transform .35s,box-shadow .35s}
+.proj:hover{border-color:rgba(95,211,232,.4);transform:translateY(-3px);
+  box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.proj:nth-child(even) .strip{order:2}
+.strip{display:flex;min-height:300px;background:#060b13}
+.shot{flex:1;min-width:0;position:relative;background-size:cover;background-position:center;
+  background-image:var(--img),var(--fallback,linear-gradient(145deg,#16243a,#0a1220));
+  transition:flex .5s cubic-bezier(.2,.7,.3,1),filter .4s;
+  filter:saturate(.85) brightness(.82)}
+.shot:nth-child(2){--fallback:linear-gradient(145deg,#132b3b,#09141d)}
+.shot:nth-child(3){--fallback:linear-gradient(145deg,#1b2238,#0b101c)}
+.shot+.shot{border-left:1px solid rgba(125,160,195,.18)}
+.shot::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(190deg,rgba(5,8,14,.1),rgba(5,8,14,.62))}
+.strip:hover .shot{flex:.72}
+.strip .shot:hover{flex:2.3;filter:saturate(1.05) brightness(1)}
+.meat{padding:34px;display:flex;flex-direction:column;gap:16px}
+.ttl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ttl h3{font-size:clamp(25px,3.1vw,34px)}
+.flag{font:500 10px/1 var(--m);letter-spacing:.13em;text-transform:uppercase;
+  padding:6px 11px;border-radius:999px;border:1px solid rgba(95,211,232,.4);
+  color:var(--tide);background:rgba(95,211,232,.1)}
+.flag.warm{color:var(--ember);border-color:rgba(242,179,92,.38);background:rgba(242,179,92,.1)}
+.flag.cool{color:var(--muted);border-color:var(--line);background:transparent}
+.meat p{margin:0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font:500 11px/1 var(--m);letter-spacing:.05em;padding:6px 10px;border-radius:7px;
+  border:1px solid var(--line);color:var(--muted)}
+.pts{margin:0;padding:0;list-style:none;display:grid;gap:9px;margin-top:2px}
+.pts li{position:relative;padding-left:20px;color:var(--muted);font-size:15.5px;line-height:1.5}
+.pts li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:2px;
+  background:var(--tide);opacity:.55;transform:rotate(45deg)}
+@media(max-width:860px){
+  .proj{grid-template-columns:1fr}
+  .proj:nth-child(even) .strip{order:0}
+  .strip{min-height:210px}
+  .meat{padding:26px}
+}
+</style>
+<section class="sec wrap" id="featured">
+  <div class="sec-head"><span class="n">01</span><h2>Featured</h2><span class="rule"></span><span class="note">Flagship projects</span></div>
 
-  <div class="grid">
+  <article class="proj">
+    <div class="strip">
+      <div class="shot" style="--img:url('assets/images/TTR-Spawn.png')"></div>
+      <div class="shot" style="--img:url('assets/images/TTR-Caves.png')"></div>
+      <div class="shot" style="--img:url('assets/images/TTR-Boss.png')"></div>
+    </div>
+    <div class="meat">
+      <div class="ttl"><h3>The Tide Returns</h3><span class="flag">Playable now</span></div>
+      <p>A top-down 2D adventure built in Godot. An island, a voice beneath it, and four layers of descent between you and whatever is doing the talking.</p>
+      <div class="tags"><span class="tag">Godot</span><span class="tag">GDScript</span><span class="tag">2D Exploration</span><span class="tag">Level Design</span><span class="tag">Voice Acting</span></div>
+      <ul class="pts">
+        <li>Four interconnected layers, from a sunlit island down to the dungeon beneath it.</li>
+        <li>Hand-built levels with dynamic lighting and a lamp that burns down as you explore.</li>
+        <li>Nine gear tiers, three guardian bosses, and a multi-stage finale.</li>
+        <li>Save system, voiced narration, and a full ending sequence.</li>
+      </ul>
+      <a class="btn key" style="align-self:flex-start;margin-top:4px" href="https://jdubs325.itch.io/" target="_blank" rel="noopener">Play on itch.io →</a>
+    </div>
+  </article>
 
-    <!-- The Tide Returns -->
-    <article class="card featured">
-      <div class="media split-3">
-        <div class="panel" style="background-image:url('assets/images/TTR-Spawn.png');">
-        </div>
-        <div class="panel" style="background-image:url('assets/images/TTR-Caves.png');">
-        </div>
-        <div class="panel" style="background-image:url('assets/images/TTR-Boss.png');">
-        </div>
-      </div>
+  <article class="proj">
+    <div class="strip">
+      <div class="shot" style="--img:url('assets/images/TDYDR-World.png')"></div>
+      <div class="shot" style="--img:url('assets/images/TDYDR-Dialogue.png')"></div>
+      <div class="shot" style="--img:url('assets/images/TDYDR-Atmosphere.png')"></div>
+    </div>
+    <div class="meat">
+      <div class="ttl"><h3>The Day You Don't Return</h3><span class="flag warm">Narrative</span></div>
+      <p>A narrative-driven top-down game where the story is carried by pacing and world state rather than combat.</p>
+      <div class="tags"><span class="tag">Godot</span><span class="tag">Dialogue</span><span class="tag">Day Cycle</span><span class="tag">Scene Flow</span></div>
+      <ul class="pts">
+        <li>Day-based progression loop with clean scene transitions.</li>
+        <li>Dialogue and interaction systems with input locking.</li>
+        <li>Atmosphere-first pacing and a world that changes around you.</li>
+      </ul>
+    </div>
+  </article>
 
-      <div class="body">
-        <h3>The Tide Returns</h3>
-        <p class="muted">
-          A top-down 2D adventure game built in Godot, featuring atmospheric environments, exploration, and interconnected areas.
-        </p>
-
-        <div class="stack">
-          <span class="tag">Godot</span>
-          <span class="tag">GDScript</span>
-          <span class="tag">2D Exploration</span>
-          <span class="tag">Level Design</span>
-        </div>
-
-        <ul class="clean">
-          <li>Top-down exploration across distinct environments and underground areas.</li>
-          <li>Custom level layouts with environmental lighting and atmospheric visuals.</li>
-          <li>Player movement, collision, and scene-based gameplay systems.</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- Day You Don't Return -->
-    <article class="card featured">
-      <div class="media split-3">
-        <div class="panel" style="background-image:url('assets/images/TDYDR-World.png');">
-        </div>
-        <div class="panel" style="background-image:url('assets/images/TDYDR-Dialogue.png');">
-        </div>
-        <div class="panel" style="background-image:url('assets/images/TDYDR-Atmosphere.png');">
-        </div>
-      </div>
-      <div class="body">
-        <h3>The Day You Don’t Return</h3>
-        <p class="muted">Narrative-driven top-down 2D game built in Godot.</p>
-
-        <div class="stack">
-          <span class="tag">Godot</span>
-          <span class="tag">Dialogue</span>
-          <span class="tag">Day Cycle</span>
-          <span class="tag">Scene Flow</span>
-        </div>
-
-        <ul class="clean">
-          <li>Day-based progression loop with clean scene transitions.</li>
-          <li>Dialogue and interaction systems with input locking.</li>
-          <li>Atmosphere-first pacing and world state changes.</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- Elemental Realms -->
-    <article class="card featured">
-      <div class="media split-3">
-        <div class="panel" style="background-image:url('assets/images/ER-Storybook.png');">
-        </div>
-        <div class="panel" style="background-image:url('assets/images/ER-Platformer.png');">
-        </div>
-        <div class="panel" style="background-image:url('assets/images/ER-World.png');">
-        </div>
-      </div>
-      <div class="body">
-        <h3>Elemental Realms (Universe)</h3>
-        <p class="muted">A long-running world built across narrative and gameplay.</p>
-
-        <div class="stack">
-          <span class="tag">Worldbuilding</span>
-          <span class="tag">Platformer</span>
-          <span class="tag">Storybook</span>
-          <span class="tag">Long-Term</span>
-        </div>
-
-        <ul class="clean">
-          <li>150+ page storybook expanding lore and characters.</li>
-          <li>Platformer project set in the same universe.</li>
-          <li>Demonstrates scope management and persistence.</li>
-        </ul>
-      </div>
-    </article>
-
-  </div>
+  <article class="proj">
+    <div class="strip">
+      <div class="shot" style="--img:url('assets/images/ER-Storybook.png')"></div>
+      <div class="shot" style="--img:url('assets/images/ER-Platformer.png')"></div>
+      <div class="shot" style="--img:url('assets/images/ER-World.png')"></div>
+    </div>
+    <div class="meat">
+      <div class="ttl"><h3>Elemental Realms</h3><span class="flag cool">Universe</span></div>
+      <p>A world I've kept building across formats — a storybook and a platformer set in the same place, written years apart.</p>
+      <div class="tags"><span class="tag">Worldbuilding</span><span class="tag">Platformer</span><span class="tag">Storybook</span><span class="tag">Long-Term</span></div>
+      <ul class="pts">
+        <li>150+ page storybook expanding the lore and its characters.</li>
+        <li>A platformer project set in the same universe.</li>
+        <li>The long one: scope management and sticking with something.</li>
+      </ul>
+    </div>
+  </article>
 </section>
 
-<!-- OTHER GAMES -->
-<section id="games">
-  <div class="sec-head">
-    <h2>Other Games & Experiments</h2>
-    <span>supporting and legacy work</span>
-  </div>
-
-  <div class="grid">
-
+<!-- ───────────────────────────── archive ───────────────────────────── -->
+<style>
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:linear-gradient(170deg,var(--shelf),var(--deep));transition:.3s;display:flex;flex-direction:column}
+.card:hover{border-color:rgba(95,211,232,.34);transform:translateY(-3px)}
+.card .strip{min-height:140px}
+.card .meat{padding:20px;gap:9px}
+.card h3{font-size:20px}
+.card p{font-size:15px}
+</style>
+<section class="sec wrap" id="games">
+  <div class="sec-head"><span class="n">02</span><h2>Archive</h2><span class="rule"></span><span class="note">Earlier work &amp; experiments</span></div>
+  <div class="mini">
     <article class="card">
-      <div class="media small split-2">
-        <div class="panel" style="background-image:url('assets/images/TLO-Gameplay.png');">
-        </div>
-        <div class="panel" style="background-image:url('assets/images/TLO-Menu.png');">
-        </div>
+      <div class="strip">
+        <div class="shot" style="--img:url('assets/images/TLO-Gameplay.png')"></div>
+        <div class="shot" style="--img:url('assets/images/TLO-Menu.png')"></div>
       </div>
-      <div class="body">
-        <h3>The Last Orbit</h3>
-        <p class="muted">Narrative-driven project focused on discovery and pacing.</p>
-      </div>
+      <div class="meat"><div class="ttl"><h3>The Last Orbit</h3></div>
+      <p>Narrative project built around discovery and pacing.</p></div>
     </article>
-
     <article class="card">
-      <div class="media small split-2">
-        <div class="panel" style="background-image:url('assets/images/I-Gameplay.png');">
-        </div>
-        <div class="panel" style="background-image:url('assets/images/I-Menu.png');">
-        </div>
+      <div class="strip">
+        <div class="shot" style="--img:url('assets/images/I-Gameplay.png')"></div>
+        <div class="shot" style="--img:url('assets/images/I-Menu.png')"></div>
       </div>
-      <div class="body">
-        <h3>Inertia</h3>
-        <p class="muted">Prototype exploring momentum-based movement.</p>
-      </div>
+      <div class="meat"><div class="ttl"><h3>Inertia</h3></div>
+      <p>Prototype exploring momentum-based movement.</p></div>
     </article>
-
     <article class="card">
-      <div class="media small split-2">
-        <div class="panel" style="background-image:url('assets/images/MC-Map.png');">
-        </div>
-        <div class="panel" style="background-image:url('assets/images/MC-Menu.png');">
-        </div>
+      <div class="strip">
+        <div class="shot" style="--img:url('assets/images/MC-Map.png')"></div>
+        <div class="shot" style="--img:url('assets/images/MC-Menu.png')"></div>
       </div>
-      <div class="body">
-        <h3>DesolatePvP / Nexus Galaxy</h3>
-        <p class="muted">Live multiplayer ecosystem with progression and economy systems.</p>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- FUTURE -->
-<section id="future">
-  <div class="sec-head">
-    <h2>Future Projects</h2>
-    <span>coming soon</span>
-  </div>
-
-  <div class="grid">
-    <article class="card">
-      <div class="body">
-        <h3>Untitled Project</h3>
-        <p class="muted">Placeholder for future work.</p>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="body">
-        <h3>Untitled Project</h3>
-        <p class="muted">Placeholder for future work.</p>
-      </div>
+      <div class="meat"><div class="ttl"><h3>DesolatePvP / Nexus Galaxy</h3><span class="flag cool">Age 14</span></div>
+      <p>A live multiplayer ecosystem with progression and an in-game economy. The one that started it.</p></div>
     </article>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="sec-head">
-    <h2>About</h2>
-    <span>short and focused</span>
+<!-- ───────────────────────────── about ───────────────────────────── -->
+<style>
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start;
+  border-top:1px solid var(--line);margin-top:68px;padding-top:50px}
+.about p{color:var(--muted);max-width:60ch}
+.about p+p{margin-top:14px}
+.about .big{font-family:var(--d);font-weight:700;font-size:clamp(21px,2.6vw,27px);
+  color:var(--ink);line-height:1.3;letter-spacing:-.02em;margin-bottom:20px}
+footer{margin:66px 0 56px;padding-top:24px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font:500 11px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+footer a:hover{color:var(--tide)}
+@media(max-width:860px){.about{grid-template-columns:1fr;gap:30px}}
+</style>
+<section class="wrap" id="about">
+  <div class="about">
+    <div>
+      <div class="sec-head" style="margin-bottom:22px"><span class="n">03</span><h2>About</h2></div>
+      <p class="big">I build cohesive worlds, narrative systems, and mechanics that scale cleanly.</p>
+    </div>
+    <div>
+      <p>My focus is on finishing things. Plenty of people can start a game — the interesting problem is holding a project together long enough to put an ending on it, then going back and fixing the parts that don't feel right.</p>
+      <p>Everything here is built in Godot with GDScript. I care most about atmosphere, pacing, and systems that stay readable as a project grows.</p>
+    </div>
   </div>
-
-  <div class="body">
-    <p class="muted">
-      I enjoy building cohesive worlds, narrative systems, and gameplay mechanics that scale cleanly.
-      My focus is on finishing projects, refining feel, and documenting systems through visuals.
-    </p>
-  </div>
+  <footer>
+    <span>© 2026 JDubs — Game Dev</span>
+    <span><a href="https://jdubs325.itch.io/" target="_blank" rel="noopener">itch.io ↗</a></span>
+  </footer>
 </section>
 
-<footer>© 2026 JDubs — Game Dev Portfolio</footer>
+<script>
+/* Ambient light drifting through deep water, behind the hero. */
+(function(){
+  var c=document.getElementById('caustics');if(!c)return;
+  var x=c.getContext('2d'),m=matchMedia('(prefers-reduced-motion:reduce)'),dpr=Math.min(devicePixelRatio||1,2),w,h,mote=[];
+  function size(){w=c.clientWidth;h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
+  function seed(){mote=[];for(var i=0;i<54;i++)mote.push({x:Math.random()*w,y:Math.random()*h,
+    r:Math.random()*2.1+.5,s:Math.random()*.22+.05,o:Math.random()*.45+.12,p:Math.random()*6.3});}
+  function frame(t){
+    x.clearRect(0,0,w,h);
+    for(var i=0;i<mote.length;i++){var p=mote[i];
+      p.y-=p.s; if(p.y<-8){p.y=h+8;p.x=Math.random()*w;}
+      var dx=Math.sin(t/2600+p.p)*11;
+      x.beginPath();x.arc(p.x+dx,p.y,p.r,0,6.2832);
+      x.fillStyle='rgba(143,226,244,'+p.o+')';x.fill();}
+    requestAnimationFrame(frame);
+  }
+  size();seed();addEventListener('resize',function(){size();seed();});
+  if(!m.matches)requestAnimationFrame(frame);
+})();
 
-</main>
-</div>
+/* Depth rail follows the section you're in. */
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.rail a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  if(!('IntersectionObserver'in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var i=secs.indexOf(e.target);if(i<0)return;
+      links.forEach(function(a,j){a.classList.toggle('on',j===i);});
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){if(s)io.observe(s);});
+})();
+</script>
 </body>
 </html>
